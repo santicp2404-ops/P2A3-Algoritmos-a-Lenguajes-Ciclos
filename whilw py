@@ -1,0 +1,38 @@
+# Santiago Carabajal Perez
+# 00604500
+# Ingenieria en TI
+
+num_estudiantes = int(input("¿Cuantos estudiantes hay en el grupo? "))
+
+suma_promedios = 0
+mejor_promedio = -1
+mejor_estudiante = ""
+
+i = 0
+while i < num_estudiantes:
+    nombre = input("\nNombre del estudiante: ")
+    num_materias = int(input(f"¿Cuantas materias cursa {nombre}? "))
+
+    suma_notas = 0
+    j = 0
+    while j < num_materias:
+        n1 = float(input(f"  Materia {j+1} - Nota 1 (30%): "))
+        n2 = float(input(f"  Materia {j+1} - Nota 2 (30%): "))
+        n3 = float(input(f"  Materia {j+1} - Nota 3 (40%): "))
+        definitiva = n1 * 0.30 + n2 * 0.30 + n3 * 0.40
+        print(f"  Nota definitiva materia {j+1}: {definitiva:.2f}")
+        suma_notas += definitiva
+        j += 1
+
+    promedio = suma_notas / num_materias
+    print(f"Promedio de {nombre}: {promedio:.2f}")
+    suma_promedios += promedio
+
+    if promedio > mejor_promedio:
+        mejor_promedio = promedio
+        mejor_estudiante = nombre
+    i += 1
+
+print("\n===== REPORTE DEL GRUPO =====")
+print(f"Promedio del grupo: {suma_promedios / num_estudiantes:.2f}")
+print(f"Estudiante con mejor promedio: {mejor_estudiante} ({mejor_promedio:.2f})")

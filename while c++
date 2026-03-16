@@ -1,0 +1,59 @@
+// Santiago Carabajal Perez
+// 00604500
+// Ingenieria en TI
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    int numEstudiantes;
+    double sumaPromedios = 0;
+    double mejorPromedio = -1;
+    string mejorEstudiante = "";
+
+    cout << "¿Cuantos estudiantes hay en el grupo? ";
+    cin >> numEstudiantes;
+
+    int i = 0;
+    while (i < numEstudiantes) {
+        string nombre;
+        int numMaterias;
+        double sumaNotasEstudiante = 0;
+
+        cout << "\nNombre del estudiante: ";
+        cin >> nombre;
+        cout << "¿Cuantas materias cursa " << nombre << "? ";
+        cin >> numMaterias;
+
+        int j = 0;
+        while (j < numMaterias) {
+            double n1, n2, n3;
+            cout << "  Materia " << (j+1) << " - Nota 1 (30%): "; cin >> n1;
+            cout << "  Materia " << (j+1) << " - Nota 2 (30%): "; cin >> n2;
+            cout << "  Materia " << (j+1) << " - Nota 3 (40%): "; cin >> n3;
+
+            double definitiva = n1 * 0.30 + n2 * 0.30 + n3 * 0.40;
+            cout << "  Nota definitiva materia " << (j+1) << ": " << definitiva << endl;
+            sumaNotasEstudiante += definitiva;
+            j++;
+        }
+
+        double promedioEstudiante = sumaNotasEstudiante / numMaterias;
+        cout << "Promedio de " << nombre << ": " << promedioEstudiante << endl;
+        sumaPromedios += promedioEstudiante;
+
+        if (promedioEstudiante > mejorPromedio) {
+            mejorPromedio = promedioEstudiante;
+            mejorEstudiante = nombre;
+        }
+        i++;
+    }
+
+    cout << "\n===== REPORTE DEL GRUPO =====" << endl;
+    cout << "Promedio del grupo: " << (sumaPromedios / numEstudiantes) << endl;
+    cout << "Estudiante con mejor promedio: " << mejorEstudiante
+         << " (" << mejorPromedio << ")" << endl;
+
+    return 0;
+}

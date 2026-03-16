@@ -1,0 +1,69 @@
+// Santiago Carabajal Perez
+// 00604500
+// Ingenieria en TI
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    int anios;
+    double salario, bonificacion;
+    char continuar;
+
+    // Contadores por rango
+    int rango[7] = {0};
+    double totalBonificaciones = 0;
+    int totalEmpleados = 0;
+
+    do {
+        cout << "\n--- Datos del empleado ---" << endl;
+        cout << "Ingrese salario basico: ";
+        cin >> salario;
+        cout << "Ingrese anios de antiguedad: ";
+        cin >> anios;
+
+        double porcentaje;
+        int indice;
+
+        if (anios < 5)          { porcentaje = 0.05; indice = 0; }
+        else if (anios < 10)    { porcentaje = 0.10; indice = 1; }
+        else if (anios < 15)    { porcentaje = 0.15; indice = 2; }
+        else if (anios < 20)    { porcentaje = 0.20; indice = 3; }
+        else if (anios < 25)    { porcentaje = 0.25; indice = 4; }
+        else if (anios < 30)    { porcentaje = 0.35; indice = 5; }
+        else                    { porcentaje = 0.50; indice = 6; }
+
+        bonificacion = salario * porcentaje;
+        rango[indice]++;
+        totalBonificaciones += bonificacion;
+        totalEmpleados++;
+
+        cout << "Bonificacion: $" << bonificacion << endl;
+
+        cout << "¿Desea ingresar otro empleado? (s/n): ";
+        cin >> continuar;
+
+    } while (continuar == 's' || continuar == 'S');
+
+    // Reporte final
+    string rangos[7] = {
+        "Menos de 5 anios",
+        "5 a 9 anios",
+        "10 a 14 anios",
+        "15 a 19 anios",
+        "20 a 24 anios",
+        "25 a 29 anios",
+        "30 anios o mas"
+    };
+
+    cout << "\n===== REPORTE FINAL =====" << endl;
+    cout << "Total empleados: " << totalEmpleados << endl;
+    for (int i = 0; i < 7; i++) {
+        double porcentajeRango = (totalEmpleados > 0) ? (rango[i] * 100.0 / totalEmpleados) : 0;
+        cout << rangos[i] << ": " << rango[i] << " empleados ("
+             << porcentajeRango << "%)" << endl;
+    }
+    cout << "Total pagado en bonificaciones: $" << totalBonificaciones << endl;
+
+    return 0;
+}
